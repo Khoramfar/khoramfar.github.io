@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="motion.js" defer></script>
+  <script src="photos.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -110,7 +111,7 @@
               <p>M.Sc. in Computer Engineering</p>
               <p class="gpa">GPA <strong>19.33/20</strong> <span>(4.0/4.0)</span></p>
             </div>
-            <p class="record-meta">Present</p>
+            <p class="record-meta">2023–Present</p>
           </li>
           <li>
             <div>
@@ -142,6 +143,30 @@
           <img src="wildlife.jpg" width="640" height="640" loading="lazy" alt="Wildlife">
           <img src="waterfall.jpg" width="640" height="640" loading="lazy" alt="Waterfall">
         </div>
+        <section class="photo-gallery" aria-labelledby="photo-gallery-title">
+          <div class="photo-gallery-header">
+            <h3 id="photo-gallery-title">Through the Lens</h3>
+            <div class="photo-gallery-controls" hidden>
+              <span class="photo-dots" aria-hidden="true"><i class="current"></i><i></i></span>
+              <button type="button" class="photo-page-prev" aria-label="Previous five photos" aria-controls="photo-strip" aria-disabled="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+              <button type="button" class="photo-page-next" aria-label="Next five photos" aria-controls="photo-strip"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+          </div>
+          <div id="photo-strip" class="photo-strip gallery-viewport">
+            <div class="photo-track">
+              <a href="gallery/01.jpg"><img src="gallery/thumbs/01.jpg" width="270" height="480" loading="lazy" decoding="async" alt="Canoeing at sunset — Dezful, Iran"><span class="photo-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span></a>
+              <a href="gallery/02.jpg"><img src="gallery/thumbs/02.jpg" width="270" height="480" loading="lazy" decoding="async" alt="Veresk Bridge — Mazandaran, Iran"><span class="photo-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span></a>
+              <a href="gallery/03.jpg"><img src="gallery/thumbs/03.jpg" width="270" height="480" loading="lazy" decoding="async" alt="Palm trees - Gusheh, Iran"><span class="photo-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span></a>
+              <a href="gallery/04.jpg"><img src="gallery/thumbs/04.jpg" width="270" height="480" loading="lazy" decoding="async" alt="Summer bloom"><span class="photo-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span></a>
+              <a href="gallery/05.jpg"><img src="gallery/thumbs/05.jpg" width="270" height="480" loading="lazy" decoding="async" alt="Autumn - Tehran, Iran"><span class="photo-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span></a>
+              <a href="gallery/06.jpg"><img src="gallery/thumbs/06.jpg" width="270" height="480" loading="lazy" decoding="async" alt="Rice paddies — Gilan, Iran"><span class="photo-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span></a>
+              <a href="gallery/07.jpg"><img src="gallery/thumbs/07.jpg" width="270" height="480" loading="lazy" decoding="async" alt="Above the clouds, Indian Ocean"><span class="photo-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span></a>
+              <a href="gallery/08.jpg"><img src="gallery/thumbs/08.jpg" width="270" height="480" loading="lazy" decoding="async" alt="Golden hour in the woods"><span class="photo-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span></a>
+              <a href="gallery/09.jpg"><img src="gallery/thumbs/09.jpg" width="270" height="480" loading="lazy" decoding="async" alt="Afternoon butterfly"><span class="photo-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span></a>
+              <a href="gallery/10.jpg"><img src="gallery/thumbs/10.jpg" width="270" height="480" loading="lazy" decoding="async" alt="A quiet afternoon"><span class="photo-expand" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></svg></span></a>
+            </div>
+          </div>
+        </section>
       </section>
 
       <section id="contact" class="section" aria-labelledby="contact-title">
@@ -153,5 +178,22 @@
       </section>
     </main>
   </div>
+
+  <dialog class="photo-viewer" aria-label="Through the Lens photo viewer">
+    <button type="button" class="viewer-close" aria-label="Close photo viewer" autofocus><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <div class="viewer-content">
+      <div class="viewer-stage">
+        <div class="viewer-cards"></div>
+        <button type="button" class="viewer-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="viewer-next" aria-label="Next photo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+      <div class="viewer-meta">
+        <div class="viewer-caption-content" aria-live="polite" aria-atomic="true">
+          <span class="viewer-caption"></span>
+          <span class="viewer-counter"></span>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
