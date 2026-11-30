@@ -1,569 +1,157 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ali Khoramfar is an AI researcher working on language models, reasoning, and evaluation.">
+  <meta name="theme-color" content="#fdfbfc">
   <title>Ali Khoramfar | Personal Website</title>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-
-      --bg: #050505;
-      --surface: rgba(20, 20, 22, 0.45);
-      --surface-hover: rgba(30, 30, 35, 0.6);
-      --stroke: rgba(255, 255, 255, 0.08);
-      --stroke-light: rgba(255, 255, 255, 0.15);
-      
-      --text-main: #f8f9fa;
-      --text-muted: #9ca3af;
-      --text-darker: #6b7280;
-      
-      --accent: #3b82f6; 
-      --accent-glow: rgba(59, 130, 246, 0.4);
-      --accent-bg: rgba(59, 130, 246, 0.1);
-      
-      --radius: 24px;
-      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      
-      --h-font: "Plus Jakarta Sans", -apple-system, sans-serif;
-      --b-font: "Inter", -apple-system, sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: var(--b-font);
-      background-color: var(--bg);
-      color: var(--text-main);
-      overflow-x: hidden;
-      line-height: 1.6;
-    }
-
-    /* Subtle Ambient Lighting */
-    body::before, body::after {
-      content: '';
-      position: fixed;
-      width: 50vw;
-      height: 50vh;
-      border-radius: 50%;
-      filter: blur(150px);
-      z-index: -1;
-      opacity: 0.15;
-      pointer-events: none;
-    }
-    body::before { top: -10%; left: -10%; background: #3b82f6; }
-    body::after { bottom: -10%; right: -10%; background: #8b5cf6; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 32px;
-      max-width: 1200px;
-      margin: 4vh auto;
-      padding: 0 20px;
-    }
-
-
-    .glass {
-      background: var(--surface);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--stroke);
-      border-top: 1px solid var(--stroke-light);
-      border-radius: var(--radius);
-      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
-    } 
-
-
-    .sidebar {
-      position: sticky;
-      top: 4vh;
-      height: max-content;
-      padding: 32px 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .avatar { position: relative; }
-    .avatar img {
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      border: 3px solid var(--stroke-light);
-      padding: 4px;
-      background: rgba(255,255,255,0.02);
-      transition: var(--transition);
-    } 
-    .avatar img:hover { transform: scale(1.05) rotate(2deg); border-color: var(--accent); }
-
-    h1 {
-      font-family: var(--h-font);
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin: 8px 0 0;
-      text-align: center;
-      letter-spacing: -0.5px;
-    }
-
-    .tag {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      font-weight: 500;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      background: rgba(255,255,255,0.05);
-      padding: 6px 14px;
-      border-radius: 99px;
-      border: 1px solid var(--stroke);
-    }
-
-    .download-btn {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-      padding: 12px 0;
-      margin: 8px 0;
-      border-radius: 14px;
-      font-family: var(--h-font);
-      font-weight: 600;
-      background: var(--text-main);
-      color: #000;
-      text-decoration: none;
-      transition: var(--transition);
-    } 
-    .download-btn:hover {
-      background: var(--accent);
-      color: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px var(--accent-glow);
-    } 
-
-    .social { display: flex; gap: 16px; margin-bottom: 8px;}
-    .social a {
-      color: var(--text-muted);
-      font-size: 1.2rem;
-      transition: var(--transition);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--stroke);
-    }
-    .social a:hover {
-      color: #fff;
-      background: var(--accent);
-      border-color: var(--accent);
-      transform: translateY(-3px);
-    }
-
-    nav ul { list-style: none; padding: 0; margin: 0; width: 100%; display: flex; flex-direction: column; gap: 4px;}
-    nav a {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      text-decoration: none;
-      color: var(--text-muted);
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: var(--transition);
-    } 
-    nav a i { width: 20px; text-align: center; font-size: 1.1rem; opacity: 0.7;}
-    nav a:hover {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-main);
-    } 
-    nav a:hover i { opacity: 1; color: var(--accent); }
-
-
-    .content { display: flex; flex-direction: column; gap: 24px; }
-    
-    section { padding: 36px; position: relative; z-index: 1; }
-    section:hover { z-index: 10; }
-
-    section h2 {
-      margin-top: 0;
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font: 700 1.4rem var(--h-font);
-      color: var(--text-main);
-      letter-spacing: -0.5px;
-    } 
-    section h2 i { color: var(--accent); font-size: 1.4rem; }
-
-
-    p { 
-      margin: 0; 
-      line-height: 1.8; 
-      color: var(--text-muted); 
-      font-size: 1rem; 
-      text-align: justify; 
-    }
-
-
-    .chips { display: flex; flex-wrap: wrap; gap: 12px; }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 99px;
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--stroke);
-      font-weight: 500;
-      color: #e5e7eb;
-      font-size: 0.9rem;
-      transition: var(--transition);
-    }
-    .chip i { color: var(--accent); } 
-    .chip:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
-
-
-    .stack { display: flex; flex-direction: column; gap: 16px; }
-    .entry {
-      padding: 24px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--stroke);
-      transition: var(--transition);
-      position: relative;
-    } 
-    .entry:hover {
-      background: var(--surface-hover);
-      border-color: var(--stroke-light);
-      transform: translateY(-2px);
-    }
-    .entry-title { font-family: var(--h-font); font-size: 1.1rem; font-weight: 700; color: var(--text-main); display: block; margin-bottom: 4px;}
-    .entry-subtitle { font-size: 0.95rem; color: var(--text-muted); }
-    
-    .row { margin-top: 10px; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;}
-    .label {
-      font: 700 0.75rem var(--h-font);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--bg);
-      background: var(--text-muted);
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-right: 8px;
-      display: inline-block;
-      transform: translateY(-1px);
-    }
-    .value { font-weight: 600; color: #e5e7eb; }
-    .badge {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 4px 10px;
-      background: var(--accent-bg);
-      border: 1px solid rgba(59, 130, 246, 0.2);
-      color: #93c5fd;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-
-
-    .pub-title {
-      font-family: var(--h-font);
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #ffffff;
-      line-height: 1.4;
-      display: block;
-      margin-bottom: 8px;
-    }
-    .pub-authors {
-      font-size: 0.95rem;
-      color: var(--text-darker);
-      line-height: 1.5;
-    }
-    .pub-authors b {
-      color: #e5e7eb; 
-      font-weight: 600;
-    }
-    .pub-venue {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 6px 14px;
-      background: var(--accent-bg);
-      border: 1px solid rgba(59, 130, 246, 0.25);
-      border-radius: 8px;
-      color: #60a5fa; /* Modern blue */
-      font-family: var(--h-font);
-      font-weight: 700;
-      font-size: 0.95rem; /* Larger font */
-      letter-spacing: 0.3px;
-    }
-    .pub-venue a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(96, 165, 250, 0.5); padding-bottom: 1px; margin-left: 6px;}
-
-    /* Skills */
-    .skills-list { display: flex; flex-direction: column; gap: 12px; }
-    .skill-row {
-      padding: 16px 20px;
-      border: 1px solid var(--stroke);
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.02);
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      transition: var(--transition);
-    }
-    .skill-row:hover { background: rgba(255, 255, 255, 0.04); border-color: var(--stroke-light); }
-    .skill-icon {
-      width: 44px; height: 44px;
-      border-radius: 12px;
-      background: var(--accent-bg);
-      color: var(--accent);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-    .skill-content b { color: var(--text-main); font-family: var(--h-font); font-size: 1rem; display: block; margin-bottom: 2px;}
-    .skill-content { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;}
-
-
-    .gallery { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
-    .gallery img {
-      width: 180px;
-      height: 180px;
-      border-radius: 20px;
-      object-fit: cover;
-      cursor: pointer;
-      position: relative;
-      transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-      border: 1px solid var(--stroke);
-    }
-    .gallery img:hover {
-      transform: scale(2.2); 
-      z-index: 50; 
-      border-color: var(--stroke-light);
-      box-shadow: 0 30px 60px rgba(0,0,0,0.8); 
-    }
-
-    #contact p { text-align: left; }
-    #contact a { color: var(--accent); text-decoration: none; font-weight: 600; font-family: var(--h-font); letter-spacing: 0.5px;}
-    #contact a:hover { text-decoration: underline; text-underline-offset: 4px;}
-
-    /*  Responsive Design */
-    @media(max-width: 950px) {
-      .grid { grid-template-columns: 1fr; margin: 2vh auto; padding: 0 16px; gap: 20px; }
-      .sidebar { position: static; padding: 24px 20px; }
-      section { padding: 24px 20px; }
-      .gallery img { width: calc(50% - 8px); height: auto; aspect-ratio: 1/1; }
-      /* Reduce zoom slightly on mobile so it doesn't break the screen width */
-      .gallery img:hover { transform: scale(1.4); } 
-      .pub-title { font-size: 1.05rem; }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="motion.js" defer></script>
 </head>
 <body>
-  <main class="grid">
-    <!-- Sidebar -->
-    <aside class="sidebar glass">
-      <div class="avatar"><img src="profile.jpg" alt="Ali Khoramfar"></div>
-      <h1>Ali Khoramfar</h1>
-      <div class="tag">NLP Researcher</div>
-      <a class="download-btn" href="Ali_Khoramfar_CV.pdf" target="_blank"><i class="fas fa-download"></i> Download CV</a>
-      <div class="social">
-        <a href="https://www.linkedin.com/in/ali-khoramfar/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-        <a href="https://github.com/Khoramfar" target="_blank"><i class="fab fa-github"></i></a>
-        <a href="https://scholar.google.com/citations?user=7NZ3s_gAAAAJ&hl=en" target="_blank"><i class="fas fa-graduation-cap"></i></a>
-      </div>
-      <nav>
-        <ul>
-          <li><a href="#about"><i class="fas fa-user"></i> About</a></li>
-          <li><a href="#interests"><i class="fas fa-lightbulb"></i> Research Interests</a></li>
-          <li><a href="#edu"><i class="fas fa-graduation-cap"></i> Education</a></li>
-          <li><a href="#skills"><i class="fas fa-tools"></i> Skills</a></li>
-          <li><a href="#papers"><i class="fas fa-file-alt"></i> Publications</a></li>
-          <li><a href="#experience"><i class="fas fa-flask"></i> Research Experience</a></li>
-          <li><a href="#teaching"><i class="fas fa-chalkboard-teacher"></i> Teaching</a></li>
-          <li><a href="#extra"><i class="fas fa-heart"></i> Activities</a></li>
-          <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
-        </ul>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="layout">
+    <aside class="sidebar">
+      <nav aria-label="Sections">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#papers">Publications</a>
+        <a href="#edu">Education &amp; Teaching</a>
+        <a href="#extra">Outside the Lab <span class="nav-leaf" aria-hidden="true">🌿</span></a>
+        <a href="#contact">Contact</a>
       </nav>
     </aside>
-
-    <!-- Content -->
-    <div class="content">
-      <section id="about" class="glass">
-        <h2><i class="fas fa-user"></i> About</h2>
-        <p>
-          I am an M.Sc. student in Computer Engineering and a researcher at the Natural Language Processing Laboratory, University of Tehran. My research bridges the gap between text and vision, focusing heavily on Vision-Language Models (VLMs) and multimodal learning. I am particularly passionate about advancing AI in multilingual settings and developing robust, real-world systems for clinical and biomedical applications.
-        </p>
-      </section>
-
-      <section id="interests" class="glass">
-        <h2><i class="fas fa-lightbulb"></i> Research Interests</h2>
-        <div class="chips">
-          <span class="chip"><i class="fas fa-eye"></i> Vision-Language Models</span>
-          <span class="chip"><i class="fas fa-language"></i> Multilingual & Cross-Lingual NLP</span>
-          <span class="chip"><i class="fas fa-notes-medical"></i> Biomedical & Clinical AI</span>
+    <main id="main">
+      <section id="about" class="intro" aria-labelledby="name">
+        <div class="intro-copy">
+          <header class="intro-heading">
+            <h1 id="name">Ali Khoramfar</h1>
+            <p class="role">AI Researcher</p>
+          </header>
+          <p class="bio">My research focuses on natural language processing and multimodal AI, particularly large language models and <span class="unbroken">vision-language models</span>. My research interests include multimodal learning, model evaluation, and model reliability, with a particular interest in biomedical and healthcare applications.</p>
+          <a class="cv-link" href="Ali_Khoramfar_CV.pdf" target="_blank" rel="noopener">Download CV <span>PDF</span></a>
+        </div>
+        <div class="portrait-panel">
+          <img class="portrait" src="profile.jpg" width="500" height="500" alt="Ali Khoramfar outdoors in front of a mountain bridge" fetchpriority="high">
+          <ul class="social" aria-label="Profiles">
+            <li><a target="_blank" rel="noopener" href="https://scholar.google.com/citations?user=7NZ3s_gAAAAJ">Google Scholar</a></li>
+            <li><a target="_blank" rel="noopener" href="https://github.com/Khoramfar">GitHub</a></li>
+            <li><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/ali-khoramfar">LinkedIn</a></li>
+          </ul>
         </div>
       </section>
 
-      <section id="edu" class="glass">
-        <h2><i class="fas fa-graduation-cap"></i> Education</h2>
-        <div class="stack">
-          <div class="entry">
-            <span class="entry-title">University of Tehran</span>
-            <span class="entry-subtitle">M.Sc. Computer Engineering</span>
-            <div class="badge">2023 – Present</div>
-            <div class="row"><span class="label">GPA</span><span class="value">19.33/20 (4.0/4.0)</span></div>
-            <div class="row"><span class="label">Thesis</span> Investigating the Performance of Multimodal LLMs for Medical Image Analysis</div>
-          </div>
-          <div class="entry">
-            <span class="entry-title">JundiShapur University of Technology</span>
-            <span class="entry-subtitle">B.Sc. Computer Engineering</span>
-            <div class="badge">2017 – 2022</div>
-            <div class="row"><span class="label">GPA</span><span class="value">19.11/20 (4.0/4.0)</span></div>
-            <div class="row"><span class="label">Project</span> Green Internet of Things and Solar Energy</div>
-            <div class="row"><span class="label">Rank</span> 1st among Computer Engineering students</div>
-          </div>
-        </div>
+      <section id="research" class="research">
+        <h2>Research focus</h2>
+        <ul class="topics">
+          <li>Large Language Models</li>
+          <li>Vision–Language Models</li>
+          <li>Clinical &amp; Biomedical Applications</li>
+        </ul>
       </section>
 
-      <section id="skills" class="glass">
-        <h2><i class="fas fa-tools"></i> Skills</h2>
-        <div class="skills-list">
-          <div class="skill-row">
-            <div class="skill-icon"><i class="fas fa-code"></i></div>
-            <div class="skill-content"><b>Programming</b> Python (NumPy, Pandas, Matplotlib, scikit-learn, PySpark), C++, C#, SQL</div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-icon"><i class="fas fa-cubes"></i></div>
-            <div class="skill-content"><b>Frameworks</b> PyTorch Distributed, Hugging Face (Transformers, Datasets, PEFT), LangGraph, Unsloth</div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-icon"><i class="fas fa-network-wired"></i></div>
-            <div class="skill-content"><b>Tools</b> Git, MPI, Slurm, LaTeX</div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-icon"><i class="fas fa-globe"></i></div>
-            <div class="skill-content"><b>Web Development</b> HTML, CSS, PHP, Laravel, WordPress</div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-icon"><i class="fas fa-camera-retro"></i></div>
-            <div class="skill-content"><b>Multimedia</b> Final Cut Pro, Adobe Photoshop; Experience in DSLR Photography & Videography</div>
-          </div>
-        </div>
+      <section id="papers" class="section">
+        <h2>Publications</h2>
+        <ul class="paper-list">
+          <li>
+            <p class="venue">ACL 2026 (Findings)</p>
+            <div>
+              <h3><a target="_blank" rel="noopener" href="https://aclanthology.org/2026.findings-acl.1303/">Stable Evidence, Unstable Decisions: An Empirical Analysis of Model Decision Stability in Vision–Language Models</a></h3>
+              <p class="authors"><strong>A. Khoramfar</strong>, M. J. Dousti, A. Mohamadian, H. Faili</p>
+            </div>
+          </li>
+          <li>
+            <p class="venue">LREC 2026</p>
+            <div>
+              <h3><a target="_blank" rel="noopener" href="https://aclanthology.org/2026.lrec-1.896/">DeepQuestion: Systematic Generation of Real-World Challenges for Evaluating LLMs Performance</a></h3>
+              <p class="authors"><strong>A. Khoramfar</strong>, A. Ramezani, M. M. Mohajeri, M. J. Dousti, M. Nili Ahmadabadi, H. Faili</p>
+            </div>
+          </li>
+          <li>
+            <p class="venue">IJCNLP–AACL 2025</p>
+            <div>
+              <h3><a target="_blank" rel="noopener" href="https://aclanthology.org/2025.ijcnlp-short.21/">PerMed-MM: A Multimodal, Multi-Specialty Persian Medical Benchmark for Evaluating Vision Language Models</a></h3>
+              <p class="authors"><strong>A. Khoramfar</strong>, M. J. Dousti, H. Faili</p>
+            </div>
+          </li>
+          <li>
+            <p class="venue"><abbr title="Environmental Science and Pollution Research">ESPR</abbr> 2024</p>
+            <div>
+              <h3><a target="_blank" rel="noopener" href="https://doi.org/10.1007/s11356-023-31141-z">Green Internet of Things and Solar Energy</a></h3>
+              <p class="authors">M. Chinipardaz, <strong>A. Khoramfar</strong>, S. Amraee</p>
+            </div>
+          </li>
+          <li>
+            <p class="venue under-review">Under review at CVPR 2027</p>
+            <div>
+              <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.36166">Think More or Look Again? Training-Free Test-Time Scaling for Multi-Image Medical Reasoning</a></h3>
+              <p class="authors"><strong>A. Khoramfar</strong>, M. M. Salmani-Zarchi, M. J. Dousti, A. Mohamadian, H. Faili</p>
+            </div>
+          </li>
+          <li>
+            <p class="venue under-review">Under review at IEEE J-BHI</p>
+            <div>
+              <h3><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2608.04885">Evaluating the Diagnostic Robustness of Vision-Language Models Under Visual and Textual Perturbations</a></h3>
+              <p class="authors"><strong>A. Khoramfar</strong>, M. J. Dousti, A. Mohamadian, H. Faili</p>
+            </div>
+          </li>
+        </ul>
       </section>
 
-      <section id="papers" class="glass">
-        <h2><i class="fas fa-file-alt"></i> Publications</h2>
-        <div class="stack">
-          <!-- Paper 1 -->
-          <div class="entry">
-            <span class="pub-title">Stable Evidence, Unstable Decisions: An Empirical Analysis of Model Decision Stability in Vision-Language Models</span>
-            <div class="pub-authors"><b>Khoramfar A.</b>, Dousti M. J., Mohamadian A., & Faili H.</div>
-            <div class="pub-venue">ACL 2026 (Findings)</div>
-          </div>
-          <!-- Paper 2 -->
-          <div class="entry">
-            <span class="pub-title">DeepQuestion: Systematic Generation of Real-World Challenges for Evaluating LLMs Performance</span>
-            <div class="pub-authors"><b>Khoramfar A.</b>, Ramezani A., Mohajeri M. M., Dousti M. J., Nili Ahmadabadi M., & Faili H.</div>
-            <div class="pub-venue">LREC 2026</div>
-          </div>
-          <!-- Paper 3 -->
-          <div class="entry">
-            <span class="pub-title">PerMed-MM: A Multimodal, Multi-Specialty Persian Medical Benchmark for Evaluating Vision Language Models</span>
-            <div class="pub-authors"><b>Khoramfar A.</b>, Dousti M. J., & Faili H.</div>
-            <div class="pub-venue">IJCNLP-AACL 2025 (Main Conference)</div>
-          </div>
-          <!-- Paper 4 -->
-          <div class="entry">
-            <span class="pub-title">Green Internet of Things and Solar Energy</span>
-            <div class="pub-authors">Chinipardaz M., <b>Khoramfar A.</b>, & Amraee S.</div>
-            <div class="pub-venue">Environmental Science and Pollution Research (2024) <a href="https://doi.org/10.1007/s11356-023-31141-z" target="_blank">[DOI]</a></div>
-          </div>
-        </div>
+      <section id="edu" class="section background">
+        <h2>Education</h2>
+        <ul class="record-list">
+          <li>
+            <div>
+              <h3>University of Tehran</h3>
+              <p>M.Sc. in Computer Engineering</p>
+              <p class="gpa">GPA <strong>19.33/20</strong> <span>(4.0/4.0)</span></p>
+            </div>
+            <p class="record-meta">Present</p>
+          </li>
+          <li>
+            <div>
+              <h3>Jundi Shapur University of Technology</h3>
+              <p>B.Sc. in Computer Engineering</p>
+              <p class="gpa">GPA <strong>19.11/20</strong> <span>(4.0/4.0)</span></p>
+              <p class="rank">Ranked 1st among all computer engineering students</p>
+            </div>
+            <p class="record-meta">2017–2022</p>
+          </li>
+        </ul>
+
+        <h2 id="teaching">Teaching</h2>
+        <ul class="record-list teaching">
+          <li><div><h3>Large Language Models</h3><p>Head Teaching Assistant</p></div><p class="record-meta">2026</p></li>
+          <li><div><h3>Distributed Machine Learning</h3><p>Teaching Assistant</p></div><p class="record-meta">2025</p></li>
+          <li><div><h3>Essential Computing Skills</h3><p>Head Teaching Assistant</p></div><p class="record-meta">2025</p></li>
+          <li><div><h3>Natural Language Processing</h3><p>Teaching Assistant</p></div><p class="record-meta">2024</p></li>
+          <li><div><h3>Deep Learning</h3><p>Teaching Assistant</p></div><p class="record-meta">2024</p></li>
+        </ul>
       </section>
 
-      <section id="experience" class="glass">
-        <h2><i class="fas fa-flask"></i> Research Experience</h2>
-        <div class="stack">
-          <div class="entry">
-            <span class="entry-title">Graduate Student Researcher</span>
-            <span class="entry-subtitle">NLP Lab, University of Tehran</span>
-            <div class="badge">2023 – Present</div>
-            <div class="row">Focusing on multimodal and multilingual evaluation of LLMs/VLMs, benchmark construction, and serving as a reviewer for ACL Rolling Review.</div>
-          </div>
-          <div class="entry">
-            <span class="entry-title">Undergraduate Research Assistant</span>
-            <span class="entry-subtitle">Computer Networks Lab, JundiShapur University</span>
-            <div class="badge">2020 – 2022</div>
-            <div class="row">Conducted research on energy-efficient computing and designed optimizing architectures for IoT and solar-powered solutions.</div>
-          </div>
-        </div>
-      </section>
-
-      <section id="teaching" class="glass">
-        <h2><i class="fas fa-chalkboard-teacher"></i> Teaching Experience</h2>
-        <div class="stack">
-          <div class="entry">
-            <span class="entry-title">Head TA — Large Language Models</span>
-            <span class="entry-subtitle">University of Tehran</span>
-            <div class="badge">Present</div>
-          </div>
-          <div class="entry">
-            <span class="entry-title">TA — Distributed Machine Learning</span>
-            <span class="entry-subtitle">University of Tehran</span>
-            <div class="badge">Sep 2025 – Feb 2026</div>
-          </div>
-          <div class="entry">
-            <span class="entry-title">Head TA — Essential Computing Skills</span>
-            <span class="entry-subtitle">University of Tehran</span>
-            <div class="badge">Jan 2025 – Sep 2025</div>
-          </div>
-          <div class="entry">
-            <span class="entry-title">TA — Natural Language Processing</span>
-            <span class="entry-subtitle">University of Tehran</span>
-            <div class="badge">Aug 2024 – Feb 2025</div>
-          </div>
-          <div class="entry">
-            <span class="entry-title">TA — Deep Learning</span>
-            <span class="entry-subtitle">University of Tehran</span>
-            <div class="badge">Aug 2024 – Feb 2025</div>
-          </div>
-          <div class="entry">
-            <span class="entry-title">TA — Internet Engineering</span>
-            <span class="entry-subtitle">JundiShapur University</span>
-            <div class="badge">Sep 2021 – Jan 2022</div>
-          </div>
-        </div>
-      </section>
-
-      <section id="extra" class="glass">
-        <h2><i class="fas fa-heart"></i> Activities</h2>
-        <p>Canoeing · Mountaineering · Biking · Nature Photography</p>
+      <section id="extra" class="section outdoors">
+        <h2>Outside the Lab <span class="nature-mark" aria-hidden="true">🌿</span></h2>
+        <p class="outdoors-intro">I enjoy mountaineering, canoeing, and nature photography.</p>
         <div class="gallery">
-          <img src="canoeing.jpg" alt="Canoeing">
-          <img src="mountains.jpg" alt="Mountain Climbing">
-          <img src="wildlife.jpg" alt="Wild Life">
-          <img src="waterfall.jpg" alt="Waterfall">
+          <img src="mountains.jpg" width="640" height="640" loading="lazy" alt="Mountaineering">
+          <img src="canoeing.jpg" width="640" height="640" loading="lazy" alt="Canoeing">
+          <img src="wildlife.jpg" width="640" height="640" loading="lazy" alt="Wildlife">
+          <img src="waterfall.jpg" width="640" height="640" loading="lazy" alt="Waterfall">
         </div>
       </section>
 
-      <section id="contact" class="glass">
-        <h2><i class="fas fa-envelope"></i> Contact</h2>
-        <p><i class="fas fa-at" style="color:var(--text-muted); margin-right:8px;"></i> Email: <a href="mailto:Alikhorramfar@gmail.com">Alikhorramfar@gmail.com</a></p>
+      <section id="contact" class="section" aria-labelledby="contact-title">
+        <div class="contact-card">
+          <h2 id="contact-title">Contact</h2>
+          <p>I'm always happy to connect, exchange ideas, and explore potential collaborations. Feel free to reach out!</p>
+          <p class="contact-email"><strong>Email</strong> <span>alikhorramfar [at] gmail [dot] com</span></p>
+        </div>
       </section>
-    </div>
-  </main>
+    </main>
+  </div>
 </body>
 </html>
